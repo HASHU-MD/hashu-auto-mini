@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASHU-MD AUTO DEPLOYER</title>
+    <style>
+        :root {
+            --neon-blue: #00d2ff;
+            --cyber-pink: #ff007f;
+            --dark-bg: #0a0b0e;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(20, 22, 26, 0.8);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        p {
+            font-size: 14px;
+            color: #888;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            background: #1a1c23;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: white;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: var(--cyber-pink);
+        }
+
+        .deploy-btn {
+            background: linear-gradient(45deg, var(--neon-blue), var(--cyber-pink));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .deploy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--cyber-pink);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HASHU-MD</h1>
+    <p>Enter your Mega Session ID to deploy your bot on Railway 24/7.</p>
+    
+    <input type="text" id="sessionId" placeholder="Paste Session ID Here..." required>
+    
+    <button class="deploy-btn" onclick="deployBot()">Deploy Now 🚀</button>
+
+    <div class="footer">
+        CREATED BY MR HASHU
+    </div>
+</div>
+
+<script>
+    function deployBot() {
+        const sessionId = document.getElementById('sessionId').value;
+        if (!sessionId) {
+            alert("Please enter a Session ID!");
+            return;
+        }
+
+        // Methana oyaage GitHub Repo link eka danna
+        const repoUrl = "https://github.com/OYAAGE_USER_NAME/OYAAGE_REPO_NAME";
+        
+        // Railway Deployment URL
+        const railwayUrl = `https://railway.app/new/import?repository_url=${encodeURIComponent(repoUrl)}&envs=SESSION_ID&SESSION_ID=${encodeURIComponent(sessionId)}`;
+        
+        // Aluth tab ekaka open kireema
+        window.open(railwayUrl, '_blank');
+    }
+</script>
+
+</body>
+</html>
